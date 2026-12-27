@@ -87,10 +87,10 @@ SYNC:<unix_epoch>,<tz_offset>
   e.g.  SYNC:1753000000,0
 
 SET_ALARM:<slot 0-3>,<hh>,<mm>,<enabled 0/1>,<repeatDays bitmask>
-  e.g.  SET_ALARM:0,7,30,1,31       ← slot 0, 07:30, enabled, weekdays
+  e.g.  SET_ALARM:0,7,30,1,62       ← slot 0, 07:30, enabled, weekdays
         SET_ALARM:1,9,0,1,127       ← slot 1, 09:00, enabled, every day
         repeatDays bits: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat
-        0x7F (127) = every day | 0x1F (31) = Mon-Fri | 0 = one-shot
+        0x7F (127) = every day | 0x3E (62) = Mon-Fri | 0 = one-shot
 
 ALARM_EN:<slot>,<0/1>
   e.g.  ALARM_EN:0,0   ← disable slot 0

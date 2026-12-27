@@ -57,7 +57,7 @@ The client interfaces with the firmware by sending plain-text UTF-8 command stri
 | **Virtual Button Presses** | `BTN:<BUTTON>` | `BTN:UP`<br>`BTN:DOWN`<br>`BTN:ALARM`<br>`BTN:MODE_SHORT`<br>`BTN:MODE_LONG`<br>`BTN:LAP`<br>`BTN:SNOOZE` |
 | **Jump to Mode** | `MODE:<0-3>` | `MODE:0` (0=Clock, 1=Stopwatch, 2=Alarm, 3=Timer) |
 | **RTC Synchronization** | `SYNC:<epoch>,<tz>` | `SYNC:1753000000,-5` (Sync to Unix time + UTC-5 timezone) |
-| **Write/Update Alarm** | `SET_ALARM:<slot>,<hr>,<min>,<en>,<days>` | `SET_ALARM:0,7,30,1,31` (Set slot 0, 07:30 AM, enabled, Mon-Fri [31]) |
+| **Write/Update Alarm** | `SET_ALARM:<slot>,<hr>,<min>,<en>,<days>` | `SET_ALARM:0,7,30,1,62` (Set slot 0, 07:30 AM, enabled, Mon-Fri [62]) |
 | **Toggle Alarm Enable** | `ALARM_EN:<slot>,<0/1>` | `ALARM_EN:2,1` (Enable alarm slot 2) |
 | **Snooze Active Alarm** | `SNOOZE:<slot>` | `SNOOZE:0` (Snooze active ringing alarm on slot 0 for 5 minutes) |
 | **Dismiss Active Alarm** | `DISMISS_ALARM:<slot>` | `DISMISS_ALARM:0` (Turn off active ringing alarm on slot 0) |
@@ -69,7 +69,7 @@ The client interfaces with the firmware by sending plain-text UTF-8 command stri
 > [!NOTE]
 > For `SET_ALARM` repeat days: It is an 8-bit bitmask where `bit 0 = Sunday`, `bit 1 = Monday`, ..., `bit 6 = Saturday`.
 > *   `0x7F` (`127`): Everyday
-> *   `0x1F` (`31`): Weekdays (Mon-Fri)
+> *   `0x3E` (`62`): Weekdays (Mon-Fri)
 > *   `0x00` (`0`): One-shot (runs once, then disables)
 
 ---
@@ -136,7 +136,7 @@ Broadcasting occurs over a TEXT frame to all clients connected to `ws://192.168.
   "laps": [3240, 7810],
   "alarms": [
     {"h":7, "m":30, "en":true, "sn":false, "rep":127},
-    {"h":9, "m":0, "en":false, "sn":false, "rep":31},
+    {"h":9, "m":0, "en":false, "sn":false, "rep":62},
     {"h":0, "m":0, "en":false, "sn":false, "rep":0},
     {"h":0, "m":0, "en":false, "sn":false, "rep":0},
     {"h":0, "m":0, "en":false, "sn":false, "rep":0},
